@@ -22,11 +22,12 @@ public class CategoryModel {
 
 	public void setIsEdit(boolean b) {
 		// TODO Auto-generated method stub
+		this.IsEdit = b;
 		
 	}
 
 	public boolean getIsEdit() {
 		// TODO Auto-generated method stub
-		return false;
+		return this.IsEdit;
 	}
 }

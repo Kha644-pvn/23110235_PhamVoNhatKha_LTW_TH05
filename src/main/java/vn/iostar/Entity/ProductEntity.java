@@ -1,26 +1,33 @@
 package vn.iostar.Entity;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+
 import jakarta.persistence.*;
 import lombok.*;
 
-@Entity
-@Table(name = "products")  // tên bảng trong database
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductEntity {
+@Entity
+@Table(name = "products")
+public class ProductEntity implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id") // ✅ trùng DB
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "name", length = 200, nullable = false)
     private String name;
 
-    private Double price;
+    @Column(name = "price", nullable = false)
+    private BigDecimal price;
 
-    // Thêm mối quan hệ ngược lại với CategoryEntity
-    @ManyToOne
-    @JoinColumn(name = "category_id", nullable = false) // Khóa ngoại
+    // ✅ Liên kết với CategoryEntity
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id",nullable = false) // khóa ngoại trùng DB
     private CategoryEntity category;
 }

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{views/admin/layout_admin.html}">
+<section layout:fragment="content" class="mt-4">
+    <div class="card">
+        <div class="card-header">Category Detail</div>
+        <div class="card-body">
+            <p><strong>ID:</strong> <span th:text="${category.id}"></span></p>
+            <p><strong>Name:</strong> <span th:text="${category.name}"></span></p>
+            <a th:href="@{/admin/categories/searchpaginated}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</section>
+</html>

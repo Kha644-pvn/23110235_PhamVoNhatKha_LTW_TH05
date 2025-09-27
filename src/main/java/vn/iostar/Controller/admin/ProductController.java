@@ -1,20 +1,20 @@
 package vn.iostar.Controller.admin;
 
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import vn.iostar.Repository.ProductRepository;
 
 @Controller
-@RequiredArgsConstructor
 public class ProductController {
 
-    private final ProductRepository ProductRepository = null;
+    @Autowired
+    private ProductRepository productRepository; // ✅ Dùng Autowired
 
-    @GetMapping("/views/admin/categories")
-    public String listCategories(Model model) {
-        model.addAttribute("products", ProductRepository.findAll());
-        return "views/admin/categories"; // trỏ tới templates/views/admin/categories.html
+    @GetMapping("/views/admin/products")
+    public String listProducts(Model model) {
+        model.addAttribute("products", productRepository.findAll());
+        return "views/admin/products/searchpaging"; // ✅ file HTML phải tồn tại
     }
 }

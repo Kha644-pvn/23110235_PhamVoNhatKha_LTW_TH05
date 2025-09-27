@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{views/admin/layout-admin}">
+      layout:decorate="~{views/admin/layout_admin}">
 <head>
     <meta charset="UTF-8">
     <title>Product List</title>
@@ -22,7 +22,7 @@
         </thead>
         <tbody>
             <tr th:each="prod : ${products}">
-                <td th:text="${prod.productId}"></td>
+                <td th:text="${prod.id}"></td>
                 <td th:text="${prod.name}"></td>
                 <td th:text="${#numbers.formatDecimal(prod.price, 1, 'POINT', 2, 'NONE')}"></td>
                 <td th:text="${prod.category.name}"></td>

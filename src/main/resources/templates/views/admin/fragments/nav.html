@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+<!-- fragment nav -->
+<div th:fragment="nav">
+    <ul class="list-group">
+        <li class="list-group-item">
+            <a th:href="@{/views/admin/categories}" class="text-decoration-none">Category Management</a>
+        </li>
+        <li class="list-group-item">
+            <a th:href="@{/views/admin/products}" class="text-decoration-none">Product Management</a>
+        </li>
+        <li class="list-group-item">
+            <a th:href="@{/views/admin/users}" class="text-decoration-none">User Management</a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>

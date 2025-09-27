@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{views/admin/layout-admin}">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Product List</h2>
+    <a th:href="@{/admin/products/add}" class="btn btn-primary mb-3">+ Add Product</a>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="prod : ${products}">
+                <td th:text="${prod.productId}"></td>
+                <td th:text="${prod.name}"></td>
+                <td th:text="${#numbers.formatDecimal(prod.price, 1, 'POINT', 2, 'NONE')}"></td>
+                <td th:text="${prod.category.name}"></td>
+                <td>
+                    <a th:href="@{'/admin/products/edit/' + ${prod.productId}}" class="btn btn-sm btn-warning">Edit</a>
+                    <a th:href="@{'/admin/products/delete/' + ${prod.productId}}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

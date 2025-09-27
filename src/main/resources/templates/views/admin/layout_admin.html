@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Category Management</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" />
+</head>
+<body>
+<div class="container-fluid">
+    <!-- Header -->
+    <div th:replace="views/admin/fragments/header :: header"></div>
+
+    <div class="row">
+        <!-- Sidebar/Nav -->
+        <div class="col-3 col-md-2 bg-light border-end">
+            <div th:replace="views/admin/fragments/nav :: nav"></div>
+        </div>
+
+        <!-- Main content -->
+        <div class="col-9 col-md-10 p-4">
+            <div layout:fragment="content">
+                <!-- Nội dung trang con sẽ hiển thị ở đây -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div th:replace="views/admin/fragments/footer :: footer"></div>
+</div>
+
+<!-- JS -->
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
